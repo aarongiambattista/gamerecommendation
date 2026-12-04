@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nextplay Game Intelligence API &ndash; Help Page</title>
+  <script>
+    (function () {
+      var saved = localStorage.getItem('nextplay_help_theme');
+      if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    }());
+  </script>
+  <style>
+    :root {
+      --bg:          #ffffff;
+      --bg-surface:  #fafafa;
+      --bg-subtle:   #f3f4f6;
+      --bg-hover:    #f0f0f0;
+      --bg-row:      #f3f3f3;
+      --text:        #333333;
+      --text-2:      #555555;
+      --text-3:      #888888;
+      --text-4:      #aaaaaa;
+      --text-5:      #bbbbbb;
+      --link:        #0969da;
+      --border:      #d4d4d4;
+      --border-2:    #e0e0e0;
+      --border-3:    #e8e8e8;
+      --border-ui:   #d1d5db;
+      --border-in:   #cccccc;
+      --sample-hdr:  #00497e;
+      --highlight:   #fff176;
+    }
+
+    html[data-theme="dark"] {
+      --bg:          #0d1117;
+      --bg-surface:  #161b22;
+      --bg-subtle:   #1c2128;
+      --bg-hover:    #21262d;
+      --bg-row:      #1c2128;
+      --text:        #e6edf3;
+      --text-2:      #b1bac4;
+      --text-3:      #7d8590;
+      --text-4:      #656d76;
+      --text-5:      #484f58;
+      --link:        #58a6ff;
+      --border:      #30363d;
+      --border-2:    #30363d;
+      --border-3:    #30363d;
+      --border-ui:   #30363d;
+      --border-in:   #30363d;
+      --sample-hdr:  #0d2d5c;
+      --highlight:   #5c4a00;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .top-nav-strip {
+      background: #1b1b1b;
+      color: #ccc;
+      font-size: 12.5px;
+      padding: 7px 0;
+      border-bottom: 1px solid #2d2d2d;
+    }
+    .top-nav-inner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .top-nav-strip a { color: #7eb8f7; text-decoration: none; font-weight: 500; }
+    .top-nav-strip a:hover { text-decoration: underline; }
+    .top-nav-sep { color: #555; }
+
+    .content-wrapper {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    .help-page {
+      border-bottom: 1px solid var(--border-2);
+      background: var(--bg-surface);
+      padding: 18px 0 16px;
+    }
+    .page-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .page-header h1 {
+      margin: 0 0 4px;
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .page-subtitle {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-2);
+    }
+    .page-subtitle code {
+      font-family: Consolas, Monaco, monospace;
+      background: var(--bg-subtle);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: flex-end;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .postman-section {
+      display: grid;
+      grid-template-columns: max-content;
+      gap: 4px;
+    }
+    .postman-section-label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #ff6c37;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+    }
+    .postman-btn-group {
+      display: inline-flex;
+      border: 2px solid #ff6c37;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .postman-btn-group button {
+      background: transparent;
+      border: none;
+      border-left: 1px solid rgba(255, 108, 55, 0.35);
+      color: #ff6c37;
+      padding: 6px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+    .postman-btn-group button:first-child { border-left: none; }
+    .postman-btn-group button:hover { background: #ff6c37; color: #fff; }
+
+    .swagger-section {
+      display: grid;
+      grid-template-columns: max-content;
+      justify-content: end;
+      gap: 4px;
+    }
+    .swagger-section-label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #3a7abf;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+    }
+    html[data-theme="dark"] .swagger-section-label { color: #7eb8f7; }
+    .swagger-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 14px;
+      border: 2px solid #3a7abf;
+      border-radius: 5px;
+      background: transparent;
+      color: #3a7abf !important;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none !important;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+    .swagger-btn:hover { background: #3a7abf; color: #fff !important; }
+    html[data-theme="dark"] .swagger-btn { border-color: #4a7aaa; color: #7eb8f7 !important; }
+    html[data-theme="dark"] .swagger-btn:hover { background: #2a5a8a; color: #fff !important; }
+
+    .theme-toggle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--border-ui);
+      background: var(--bg-surface);
+      color: var(--text-2);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      font-size: 15px;
+    }
+    .theme-toggle:hover { background: var(--bg-hover); }
+
+    .env-card {
+      margin: 14px 0 8px;
+      border: 1px solid var(--border-2);
+      border-radius: 8px;
+      background: var(--bg-surface);
+      padding: 12px 16px;
+    }
+    .env-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .env-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-3);
+    }
+    .env-box {
+      background: var(--bg);
+      border: 1px solid var(--border-3);
+      border-radius: 6px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+    }
+    .env-box-lbl {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-3);
+      margin-bottom: 3px;
+    }
+    .env-box code {
+      font-family: Consolas, Monaco, monospace;
+      font-size: 12px;
+      word-break: break-all;
+      color: var(--link);
+    }
+
+    .search-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg);
+      padding: 10px 0 8px;
+      border-bottom: 1px solid var(--border-3);
+      margin-bottom: 12px;
+    }
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    #endpoint-search {
+      padding: 7px 12px;
+      font-size: 14px;
+      border: 1px solid var(--border-in);
+      border-radius: 4px;
+      width: 320px;
+      max-width: 100%;
+      outline: none;
+      background: var(--bg-surface);
+      color: var(--text);
+    }
+    #endpoint-search:focus { border-color: #61affe; }
+    .match-count { font-size: 12px; color: var(--text-3); white-space: nowrap; }
+
+    .search-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+      flex-wrap: wrap;
+    }
+    .search-controls button, .group-jump-select {
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 2px solid var(--text-2);
+      border-radius: 4px;
+      background: var(--bg);
+      color: var(--text-2);
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .search-controls button:hover, .group-jump-select:hover {
+      background: var(--text-2);
+      color: var(--bg);
+    }
+
+    .filter-chips-wrap { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .method-filter { display: inline-flex; flex-wrap: wrap; gap: 5px; }
+    .method-chip {
+      padding: 2px 9px;
+      border-radius: 14px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: Consolas, monospace;
+      border: 1.5px solid var(--border-ui);
+      background: var(--bg-surface);
+      color: var(--text-2);
+      cursor: pointer;
+    }
+    .method-chip.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+    .quick-strip {
+      margin: 10px 0 14px;
+      padding: 10px 14px;
+      border: 1px solid var(--border-2);
+      border-radius: 6px;
+      background: var(--bg-surface);
+    }
+    .section-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .recent-header { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--text-3); }
+    .section-clear-btn { background: none; border: none; color: var(--link); font-size: 12px; cursor: pointer; }
+    .recent-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .recent-item {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 8px; background: var(--bg); border: 1px solid var(--border-3); border-radius: 4px;
+    }
+    .recent-item a { display: inline-flex; align-items: center; text-decoration: none; color: var(--link); font-size: 12.5px; }
+    .item-remove-btn { background: none; border: none; cursor: pointer; color: var(--text-3); font-size: 14px; }
+
+    .group-header-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 22px 0 6px;
+    }
+    .group-header-row h2 { margin: 0; font-size: 20px; font-weight: 600; }
+    .group-desc { margin: 0 0 10px; font-size: 13px; color: var(--text-2); }
+    .group-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-ui);
+      border-radius: 6px;
+      color: var(--text-2);
+      padding: 0;
+      cursor: pointer;
+    }
+    .group-toggle svg { transition: transform 0.2s; }
+    .group-toggle.collapsed svg { transform: rotate(-90deg); }
+
+    .help-page-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      margin: 0 0 20px;
+      border-top: 1px solid var(--border);
+    }
+    .help-page-table th {
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+      padding: 8px;
+      font-size: 12.5px;
+      color: var(--text-2);
+    }
+    .help-page-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 11px 8px;
+      vertical-align: top;
+    }
+    .help-page-table tbody tr:hover td { background-color: var(--bg-row); }
+
+    .api-name { width: 44%; }
+    .api-documentation { width: 56%; }
+    .api-name-row { display: flex; align-items: center; gap: 6px; }
+    .api-name a { display: flex; align-items: center; flex: 1; min-width: 0; text-decoration: none; color: var(--link); }
+    .api-name a:hover .api-path { text-decoration: underline; }
+    .api-path { font-family: Consolas, Monaco, monospace; font-size: 13px; word-break: break-all; }
+
+    .method-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: Consolas, monospace;
+      text-transform: uppercase;
+      color: #fff;
+      min-width: 54px;
+      text-align: center;
+      margin-right: 8px;
+      flex-shrink: 0;
+    }
+    .method-get  { background-color: #49cc90; }
+    .method-post { background-color: #c54712; }
+
+    .row-copy-btn, .row-star-btn {
+      visibility: hidden;
+      flex-shrink: 0;
+      background: none;
+      border: 1px solid var(--border-in);
+      border-radius: 3px;
+      cursor: pointer;
+      padding: 3px 5px;
+      color: var(--text-3);
+      line-height: 1;
+      font-size: 12px;
+    }
+    .row-star-btn { border-color: transparent; }
+    .api-row:hover .row-copy-btn, .api-row:hover .row-star-btn { visibility: visible; }
+    .row-star-btn.starred { visibility: visible; color: #f59e0b; }
+
+    .ep-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .ep-badge {
+      padding: 1px 8px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: 700;
+      font-family: Consolas, monospace;
+      border: 1.5px solid;
+      white-space: nowrap;
+    }
+    .ep-anon    { border-color: #10b981; color: #10b981; }
+    .ep-auth    { border-color: #f59e0b; color: #f59e0b; }
+    .ep-input   { border-color: #3b82f6; color: #3b82f6; }
+    .ep-gzip    { border-color: #8b5cf6; color: #8b5cf6; }
+    .ep-cached  { border-color: #06b6d4; color: #06b6d4; }
+    .ep-dbfirst { border-color: #ec4899; color: #ec4899; }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 16px 0 10px;
+      font-size: 13px;
+    }
+    .breadcrumb a { color: var(--link); text-decoration: none; font-weight: 500; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .breadcrumb-sep { color: var(--text-5); }
+    .breadcrumb-current { font-family: Consolas, monospace; font-size: 12.5px; color: var(--text-2); }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-2);
+      border: 2px solid var(--text-2);
+      border-radius: 4px;
+      text-decoration: none;
+      cursor: pointer;
+      background: transparent;
+    }
+    .back-link:hover { background: var(--text-2); color: var(--bg); }
+
+    .detail-title {
+      font-size: 26px;
+      font-weight: 600;
+      margin: 14px 0 8px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .detail-title .method-badge { font-size: 14px; padding: 4px 12px; }
+    .detail-path { font-family: Consolas, Monaco, monospace; word-break: break-all; }
+
+    .copy-btn {
+      background: none;
+      border: 1px solid var(--border-in);
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-2);
+      padding: 4px 10px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .copy-btn:hover { background: var(--bg-hover); }
+    .copy-btn.copied { background: #49cc90; color: #fff; border-color: #49cc90; }
+    .copy-btn-primary { border-color: #3a7abf; color: #3a7abf; }
+    html[data-theme="dark"] .copy-btn-primary { border-color: #58a6ff; color: #58a6ff; }
+    .copy-btn-primary:hover { background: #3a7abf; color: #fff; }
+
+    .detail-h2 {
+      font-size: 20px;
+      font-weight: 600;
+      margin: 26px 0 10px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border-2);
+    }
+    .detail-h3 { font-size: 15px; font-weight: 700; margin: 16px 0 8px; color: var(--text-2); }
+    .required-star { color: #f93e3e; font-weight: bold; margin-left: 3px; }
+    .parameter-type { font-family: Consolas, monospace; font-size: 12px; }
+
+    .snippet-tabs { display: inline-flex; gap: 4px; margin-bottom: -2px; }
+    .snippet-tab {
+      border: 2px solid var(--border);
+      border-bottom: none;
+      background: var(--bg-subtle);
+      color: var(--text-2);
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 4px 4px 0 0;
+    }
+    .snippet-tab.active {
+      background: var(--sample-hdr);
+      color: #fff;
+      border-color: var(--sample-hdr);
+    }
+
+    .sample-header {
+      border: 2px solid var(--border);
+      background: var(--sample-hdr);
+      color: #ffffff;
+      padding: 7px 14px;
+      border-bottom: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0 0;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 4px 4px 0 0;
+    }
+    .sample-content {
+      position: relative;
+      padding: 15px 18px;
+      background: var(--bg-surface);
+      border: 2px solid var(--border);
+      margin: 0 0 16px;
+      overflow-x: auto;
+    }
+    .sample-actions {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      display: flex;
+      gap: 6px;
+    }
+    .sample-content pre {
+      margin: 0;
+      font-family: Consolas, Monaco, "Courier New", monospace;
+      font-size: 12.5px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .json-key  { color: #0550ae; }
+    .json-str  { color: #0a3069; }
+    .json-num  { color: #116329; }
+    .json-bool { color: #953800; }
+    .json-null { color: #8250df; }
+    html[data-theme="dark"] .json-key  { color: #79b8ff; }
+    html[data-theme="dark"] .json-str  { color: #a5d6ff; }
+    html[data-theme="dark"] .json-num  { color: #7ee787; }
+    html[data-theme="dark"] .json-bool { color: #ffa657; }
+    html[data-theme="dark"] .json-null { color: #d2a8ff; }
+
+    .help-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 1000;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 48px 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s;
+    }
+    .help-overlay.open { opacity: 1; pointer-events: all; }
+    .help-modal {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 660px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+    .help-modal-hd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .help-modal-hd h2 { margin: 0; font-size: 16px; }
+    .help-modal-x { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--text-3); }
+    .help-modal-bd { padding: 18px 22px 24px; max-height: 78vh; overflow-y: auto; font-size: 13px; color: var(--text-2); }
+    .help-sec { margin-bottom: 18px; }
+    .help-sec-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-3); margin: 0 0 8px; padding-bottom: 5px; border-bottom: 1px solid var(--border-3); }
+    .help-kbd { display: inline-block; background: var(--bg-subtle); border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font-family: monospace; font-size: 11px; color: var(--text); }
+  </style>
+</head>
+<body>
+
+  <div class="top-nav-strip">
+    <div class="content-wrapper top-nav-inner">
+      <a id="top-hub-link" href="/board-games">&larr; Nextplay Game Recommender</a>
+      <span class="top-nav-sep">|</span>
+      <span style="color:#fff;font-weight:600">API Help Page</span>
+      <span class="top-nav-sep">|</span>
+      <a id="top-swagger-link" href="/swagger-ui.html">Interactive Swagger UI &#x2197;</a>
+      <span class="top-nav-sep">|</span>
+      <a id="top-spec-link" href="https://nextplay-gamerec-func.azurewebsites.net/api/openapi.json" target="_blank">OpenAPI 3.0 Spec (JSON)</a>
+    </div>
+  </div>
+
+  <header class="help-page">
+    <div class="content-wrapper page-header">
+      <div>
+        <h1>Nextplay Game Intelligence API Help Page</h1>
+        <p class="page-subtitle" id="live-subtitle">
+          Live Python v2 Azure Functions REST API &bull; Azure SQL (<code>broadmoorweather.database.windows.net / gamerecommendations</code>) &bull; 11 Tables, 99,134 Rows (3,000 Board + 5,942 Video Games)
+        </p>
+      </div>
+
+      <div class="header-right">
+        <div class="postman-section">
+          <div class="postman-section-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#ff6c37"><circle cx="12" cy="12" r="11"/><path d="M15.8 8.2l-5.6 5.6-2-2" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Postman Downloads
+          </div>
+          <div class="postman-btn-group">
+            <button onclick="generatePostmanCollection(this)" title="Generate and download Postman v2.1 Collection">Collection</button>
+            <button onclick="generateEnvironment(this)" title="Download Postman Environment JSON">Environment</button>
+            <button onclick="generateNewmanConfig(this)" title="Download Newman CLI runner configuration">Newman Config</button>
+          </div>
+        </div>
+
+        <div class="swagger-section">
+          <div class="swagger-section-label">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#49cc90"><circle cx="12" cy="12" r="11"/><text x="12" y="16" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold" font-family="monospace">{}</text></svg>
+            Swagger UI
+          </div>
+          <a id="hdr-swagger-btn" href="/swagger-ui.html" class="swagger-btn">Open &#x2197;</a>
+        </div>
+
+        <button class="theme-toggle" id="theme-toggle-btn" onclick="toggleTheme()" title="Toggle dark / light mode">&#9790;</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="content-wrapper" style="padding-bottom:56px">
+    <div id="index-view">
+      <div class="env-card">
+        <div class="env-card-head" onclick="toggleEnvCard()">
+          <span>&#9889; Environments, Base URLs, Read-Through SQL Caching &amp; Authentication Reference</span>
+          <span id="env-card-chevron" style="color:var(--text-3);font-size:12px">&#9650; Collapse</span>
+        </div>
+        <div class="env-grid" id="env-card-body">
+          <div class="env-box">
+            <div class="env-box-lbl">Primary API Base URL (Python Azure Functions)</div>
+            <code>https://nextplay-gamerec-func.azurewebsites.net</code>
+            <div style="margin-top:4px;color:var(--text-3);font-size:11.5px">Python 3.12 v2 Function App &bull; CORS: <code>*</code> &bull; Gzip enabled</div>
+          </div>
+          <div class="env-box">
+            <div class="env-box-lbl">Nextplay Custom Domain (Web App &amp; Docs)</div>
+            <code>https://gamerecs.giambattista.io</code>
+            <div style="margin-top:4px;color:var(--text-3);font-size:11.5px">Routes: <code>/board-games</code>, <code>/video-games</code>, <code>/help</code>, <code>/swagger-ui.html</code></div>
+          </div>
+          <div class="env-box">
+            <div class="env-box-lbl">Azure SQL Database &amp; Read-Through Pipeline</div>
+            <code>broadmoorweather.database.windows.net / gamerecommendations</code>
+            <div style="margin-top:4px;color:var(--text-3);font-size:11.5px">Queries SQL first &rarr; falls back to IGDB / Steam / BGG &rarr; caches into SQL</div>
+          </div>
+          <div class="env-box">
+            <div class="env-box-lbl">Authentication &amp; Cache Bypass</div>
+            <div>Read / Search / Recommend: <strong style="color:#10b981">Anonymous (No Key)</strong></div>
+            <div>Admin Sync (<code>/api/sync-catalog</code>): <code>x-functions-key</code></div>
+            <div>Bypass worker cache: append <code>?refresh=1</code></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="search-sticky">
+        <div class="search-row">
+          <input type="text" id="endpoint-search" placeholder="Search endpoints, parameters, SQL tables… (press /)" oninput="filterEndpoints()" />
+          <span id="match-count" class="match-count"></span>
+          <div class="search-controls">
+            <button id="clear-filters-btn" onclick="clearAllFilters()" style="display:none">&times; Clear</button>
+            <button id="toggle-all-btn" onclick="toggleAllGroups()">Collapse all</button>
+            <select id="group-jump" class="group-jump-select" onchange="jumpToGroup(this)">
+              <option value="">Jump to group&hellip;</option>
+            </select>
+            <button onclick="openHelpModal()" title="Help &amp; feature guide">?</button>
+          </div>
+        </div>
+
+        <div class="filter-chips-wrap">
+          <div class="method-filter">
+            <button class="method-chip" data-method="GET" onclick="toggleMethodFilter(this)">GET</button>
+            <button class="method-chip" data-method="POST" onclick="toggleMethodFilter(this)">POST</button>
+          </div>
+          <div class="method-filter">
+            <button class="method-chip" data-attr="anon" onclick="toggleAttrFilter(this)">ANON</button>
+            <button class="method-chip" data-attr="auth" onclick="toggleAttrFilter(this)">FUNC_KEY</button>
+            <button class="method-chip" data-attr="dbfirst" onclick="toggleAttrFilter(this)">DB_FIRST</button>
+            <button class="method-chip" data-attr="gzip" onclick="toggleAttrFilter(this)">GZIP</button>
+            <button class="method-chip" data-attr="cached" onclick="toggleAttrFilter(this)">CACHED</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="favorites-strip" class="quick-strip" style="display:none"></div>
+      <div id="recent-strip" class="quick-strip" style="display:none"></div>
+
+      <div id="groups-container"></div>
+      <div id="no-results-msg" style="display:none;padding:20px 0;color:var(--text-3);font-style:italic">
+        No API endpoints matched your active search/filter criteria.
+      </div>
+    </div>
+
+    <div id="detail-view" style="display:none"></div>
+  </main>
+
+  <div class="help-overlay" id="help-modal-overlay" onclick="if(event.target===this)closeHelpModal()">
+    <div class="help-modal">
+      <div class="help-modal-hd">
+        <h2>API Help Page &amp; Read-Through SQL Guide</h2>
+        <button class="help-modal-x" onclick="closeHelpModal()">&times;</button>
+      </div>
+      <div class="help-modal-bd">
+        <div class="help-sec">
+          <div class="help-sec-title">Keyboard Shortcuts</div>
+          <p><span class="help-kbd">/</span> Focus endpoint search &nbsp;&bull;&nbsp; <span class="help-kbd">Esc</span> Clear search / close modal</p>
+        </div>
+        <div class="help-sec">
+          <div class="help-sec-title">Endpoint Badges</div>
+          <p><span class="ep-badge ep-anon">ANON</span> Public endpoint &mdash; callable from browsers, curl, Python, or Postman with no API key.</p>
+          <p><span class="ep-badge ep-dbfirst">DB_FIRST</span> Queries Azure SQL <code>dbo.Game</code> first; automatically falls back to Twitch/IGDB, Steam/SteamSpy, or BoardGameGeek API on misses and upserts discovered records into SQL.</p>
+          <p><span class="ep-badge ep-auth">FUNC_KEY</span> Protected write endpoint &mdash; supply <code>x-functions-key</code> header.</p>
+          <p><span class="ep-badge ep-gzip">GZIP</span> Compresses JSON payloads &gt; 2 KB by ~82% when <code>Accept-Encoding: gzip</code> is sent.</p>
+          <p><span class="ep-badge ep-cached">CACHED</span> Cached in worker memory (30&ndash;120s TTL) to protect Basic 5-DTU SQL capacity; pass <code>?refresh=1</code> for a live SQL read.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var FUNC_BASE = 'https://nextplay-gamerec-func.azurewebsites.net';
+    var SWA_BASE  = 'https://gamerecs.giambattista.io';
+    var isOnFuncHost = /azurewebsites\.net$/i.test(window.location.hostname) || /^\/api\//i.test(window.location.pathname);
+
+    function getApiOrigin() {
+      return isOnFuncHost ? window.location.origin : FUNC_BASE;
+    }
+
+    (function wireTopLinks() {
+      var swUrl = isOnFuncHost ? '/api/swagger-ui.html' : '/swagger-ui.html';
+      var spUrl = getApiOrigin() + '/api/openapi.json';
+      var hbUrl = isOnFuncHost ? (SWA_BASE + '/board-games') : '/board-games';
+      document.getElementById('top-swagger-link').href = swUrl;
+      document.getElementById('hdr-swagger-btn').href  = swUrl;
+      document.getElementById('top-spec-link').href    = spUrl;
+      document.getElementById('top-hub-link').href     = hbUrl;
+    }());
+
+    // Live subtitle telemetry enrichment
+    fetch(getApiOrigin() + '/api/health')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (h) {
+        if (!h || !h.total_rows) return;
+        document.getElementById('live-subtitle').innerHTML =
+          'Live Python v2 Azure Functions REST API &bull; Azure SQL (<code>' + h.server + ' / ' + h.database + '</code>) &bull; ' +
+          (h.table_counts ? h.table_counts.length : 11) + ' Tables, ' + Number(h.total_rows).toLocaleString() + ' Rows (' +
+          Number(h.board_games_count || 0).toLocaleString() + ' Board + ' + Number(h.video_games_count || 0).toLocaleString() + ' Video + ' + Number(h.podcasts_count || 0).toLocaleString() + ' Podcasts)';
+      })
+      .catch(function () {});
+
+    var API_GROUPS = [
+      {
+        id: 'group-telemetry',
+        name: 'Telemetry & Cache',
+        description: 'Live Azure SQL connectivity probes, 11-table row count telemetry, external scraper audit logs, and worker memory cache invalidation.',
+        endpoints: [
+          {
+            id: 'GET-api-health',
+            method: 'GET',
+            path: 'api/health',
+            sampleCall: 'api/health',
+            swaggerHash: '#/Telemetry%20%26%20Cache/getHealth',
+            summary: 'Verifies live Azure SQL connectivity on broadmoorweather / gamerecommendations and returns board/video game totals, active Entra driver, configured provider flags, and row counts across all 11 SQL tables.',
+            anon: true, input: true, gzip: false, cached: true, dbfirst: false,
+            uriParams: [],
+            queryParams: [
+              { name: 'refresh', type: 'integer (0 | 1)', required: false, def: '0', desc: 'Set to 1 to bypass the 30-second worker cache and execute a fresh SQL query.' }
+            ],
+            bodyParams: [],
+            statusCodes: [
+              { code: 200, desc: 'OK — Azure SQL database is reachable; returns live table row counts.' },
+              { code: 500, desc: 'Internal Server Error — Database connection failure.' }
+            ],
+            responseFields: [
+              { name: 'status', type: 'string', desc: '"ok" when Azure SQL connection succeeds.' },
+              { name: 'driver', type: 'string', desc: 'Active Python SQL driver ("pyodbc (Entra Managed Identity)").' },
+              { name: 'server', type: 'string', desc: 'SQL Server hostname (broadmoorweather.database.windows.net).' },
+              { name: 'database', type: 'string', desc: 'Database name ("gamerecommendations").' },
+              { name: 'games_count', type: 'integer', desc: 'Total rows in dbo.Game (~8,942).' },
+              { name: 'board_games_count', type: 'integer', desc: 'Board game rows in dbo.Game (3,000).' },
+              { name: 'video_games_count', type: 'integer', desc: 'Video game rows in dbo.Game (5,942).' },
+              { name: 'total_rows', type: 'integer', desc: 'Total rows across all 7 relational tables (~99,134).' },
+              { name: 'providers', type: 'object', desc: 'Boolean readiness flags for steam_web_api, twitch_igdb, and boardgamegeek.' },
+              { name: 'table_counts', type: 'Array<{table_name, row_count}>', desc: 'Row count breakdown per SQL table.' }
+            ],
+            sampleResponse: {
+              status: 'ok',
+              mode: 'live_azure_sql',
+              driver: 'pyodbc (Entra Managed Identity)',
+              server: 'broadmoorweather.database.windows.net',
+              database: 'gamerecommendations',
+              games_count: 8942,
+              board_games_count: 3000,
+              video_games_count: 5942,
+              total_rows: 99134,
+              providers: { steam_web_api: true, steam_store_and_steamspy: true, twitch_igdb: true, boardgamegeek: false },
+              table_counts: [
+                { table_name: 'GameTag', row_count: 73923 },
+                { table_name: 'GamePlatform', row_count: 15501 },
+                { table_name: 'Game', row_count: 8942 },
+                { table_name: 'Tag', row_count: 665 },
+                { table_name: 'Platform', row_count: 100 },
+                { table_name: 'ExternalSyncLog', row_count: 3 }
+              ]
+            }
+          },
+          {
+            id: 'POST-api-refresh',
+            method: 'POST',
+            path: 'api/refresh',
+            sampleCall: 'api/refresh',
+            swaggerHash: '#/Telemetry%20%26%20Cache/postRefreshCache',
+            summary: 'Clears all short-TTL in-memory cached API responses on the Azure Function worker and performs an immediate live SQL health check.',
+            anon: true, input: false, gzip: false, cached: false, dbfirst: false,
+            uriParams: [], queryParams: [], bodyParams: [],
+            statusCodes: [{ code: 200, desc: 'OK — Worker cache cleared and fresh SQL counts returned.' }],
+            responseFields: [
+              { name: 'status', type: 'string', desc: '"ok".' },
+              { name: 'cache_entries_cleared', type: 'integer', desc: 'Number of cached keys evicted.' },
+              { name: 'games_count', type: 'integer', desc: 'Current dbo.Game row count.' },
+              { name: 'total_rows', type: 'integer', desc: 'Total rows across all 7 tables.' }
+            ],
+            sampleResponse: { status: 'ok', cache_entries_cleared: 3, games_count: 8942, board_games_count: 3000, video_games_count: 5942, total_rows: 99134 }
+          },
+          {
+            id: 'GET-api-sync-logs',
+            method: 'GET',
+            path: 'api/sync-logs?limit={limit}',
+            sampleCall: 'api/sync-logs?limit=15',
+            swaggerHash: '#/Telemetry%20%26%20Cache/getSyncLogs',
+            summary: 'Returns recent bulk scraper runs and live read-through API cache upsert events recorded in dbo.ExternalSyncLog.',
+            anon: true, input: true, gzip: false, cached: false, dbfirst: false,
+            uriParams: [],
+            queryParams: [
+              { name: 'limit', type: 'integer', required: false, def: '25', desc: 'Number of audit rows to return (1–100).' }
+            ],
+            bodyParams: [],
+            statusCodes: [{ code: 200, desc: 'OK — Audit log entries returned.' }],
+            responseFields: [
+              { name: 'count', type: 'integer', desc: 'Number of log rows returned.' },
+              { name: 'logs', type: 'object[]', desc: 'Entries with source_name, operation, query_term, records_upserted, duration_ms, and executed_at.' }
+            ],
+            sampleResponse: {
+              count: 3,
+              logs: [
+                { sync_id: 1, source_name: 'igdb', operation: 'bulk_scrape', query_term: 'top_2500_cross_platform', records_upserted: 2500, duration_ms: 5734 }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        id: 'group-catalog',
+        name: 'Catalog & DB-First Search',
+        description: 'Powers the Nextplay Board Games and Video Games shelves and recommendation pool: queries Azure SQL dbo.Game first, then automatically falls back to Twitch/IGDB, Steam/SteamSpy, or BGG XML API2 on cache misses.',
+        endpoints: [
+          {
+            id: 'GET-api-catalog',
+            method: 'GET',
+            path: 'api/catalog?category={category}&limit={limit}',
+            sampleCall: 'api/catalog?category=video&limit=50',
+            swaggerHash: '#/Catalog%20%26%20DB-First%20Search/getCatalog',
+            summary: 'Loads the quality-ranked board or video game catalog directly from Azure SQL dbo.Game (gzipped + cached in worker memory for 120s).',
+            anon: true, input: true, gzip: true, cached: true, dbfirst: true,
+            uriParams: [],
+            queryParams: [
+              { name: 'category', type: 'string ("board" | "video")', required: true, def: 'video', desc: 'Game tab to load.' },
+              { name: 'limit', type: 'integer', required: false, def: '6000', desc: 'Maximum catalog rows to return (10–6000).' },
+              { name: 'refresh', type: 'integer (0 | 1)', required: false, def: '0', desc: 'Set to 1 to bypass the 120s worker cache.' }
+            ],
+            bodyParams: [],
+            statusCodes: [{ code: 200, desc: 'OK — Gzipped catalog array from Azure SQL.' }],
+            responseFields: [
+              { name: 'category', type: 'string', desc: '"board" or "video".' },
+              { name: 'source', type: 'string', desc: '"azure_sql".' },
+              { name: 'count', type: 'integer', desc: 'Number of games returned.' },
+              { name: 'items', type: 'CatalogGame[]', desc: 'Array of games with id, title, year, meta, tags, platforms, coverUrl, and structural attributes.' }
+            ],
+            sampleResponse: {
+              category: 'video',
+              source: 'azure_sql',
+              count: 5942,
+              items: [
+                { id: 'vg-646570', category: 'video', appId: 646570, title: 'Slay the Spire', year: 2019, meta: '2019 · Mega Crit', tags: ['Roguelike Deckbuilder', 'Card Battler', 'Deckbuilding', 'Turn-Based'], platforms: ['PC', 'Switch', 'PS4'] }
+              ]
+            }
+          },
+          {
+            id: 'GET-api-games-search',
+            method: 'GET',
+            path: 'api/games/search?category={category}&q={q}',
+            sampleCall: 'api/games/search?category=video&q=Chrono%20Trigger&limit=8',
+            swaggerHash: '#/Catalog%20%26%20DB-First%20Search/searchGames',
+            summary: 'Database-first type-ahead search across dbo.Game. When SQL has fewer than 5 hits or no prefix match, automatically calls Twitch/IGDB + Steam/SteamSpy (or BGG when BGG_API_TOKEN is set) and upserts discovered titles into Azure SQL.',
+            anon: true, input: true, gzip: false, cached: false, dbfirst: true,
+            uriParams: [],
+            queryParams: [
+              { name: 'category', type: 'string ("board" | "video")', required: true, def: 'video', desc: 'Target category.' },
+              { name: 'q', type: 'string', required: true, def: '', desc: 'Title, genre, or mechanic search query (min 2 chars).' },
+              { name: 'limit', type: 'integer', required: false, def: '10', desc: 'Maximum results (1–25).' },
+              { name: 'allow_external', type: 'integer (0 | 1)', required: false, def: '1', desc: 'Set to 0 for SQL-only search without external read-through.' }
+            ],
+            bodyParams: [],
+            statusCodes: [{ code: 200, desc: 'OK — Ranked matches with source attribution ("azure_sql" or "azure_sql+igdb+steam").' }],
+            responseFields: [
+              { name: 'query', type: 'string', desc: 'Echoed search string.' },
+              { name: 'source', type: 'string', desc: '"azure_sql" when satisfied from DB, or "azure_sql+igdb+steam" / "azure_sql+bgg" when read-through triggered.' },
+              { name: 'items', type: 'CatalogGame[]', desc: 'Matching game objects.' }
+            ],
+            sampleResponse: {
+              query: 'Chrono Trigger',
+              category: 'video',
+              source: 'azure_sql',
+              count: 2,
+              items: [
+                { id: 'vg-613830', category: 'video', title: 'CHRONO TRIGGER', year: 2018, meta: '2018 · Square Enix', tags: ['Time Travel', 'JRPG', 'Party-Based RPG', 'Story Rich'] }
+              ]
+            }
+          },
+          {
+            id: 'GET-api-games-slug',
+            method: 'GET',
+            path: 'api/games/{slug}',
+            sampleCall: 'api/games/vg-646570',
+            swaggerHash: '#/Catalog%20%26%20DB-First%20Search/getGameBySlug',
+            summary: 'Fetches full game details, tags, platforms, and review scores by external_slug from dbo.Game, with read-through fallback to Steam/SteamSpy on uncatalogued vg-{appid} slugs.',
+            anon: true, input: true, gzip: false, cached: false, dbfirst: true,
+            uriParams: [
+              { name: 'slug', type: 'string', required: true, desc: 'Game identifier such as vg-646570, bgg-266192, or igdb-1025.' }
+            ],
+            queryParams: [], bodyParams: [],
+            statusCodes: [
+              { code: 200, desc: 'OK — Full game profile.' },
+              { code: 404, desc: 'Not Found.' }
+            ],
+            responseFields: [
+              { name: 'id', type: 'string', desc: 'External slug.' },
+              { name: 'source', type: 'string', desc: '"azure_sql" or "read_through_steam_saved_to_sql".' },
+              { name: 'tags', type: 'string[]', desc: 'Ordered mechanic/sub-genre tags.' },
+              { name: 'platforms', type: 'string[]', desc: 'Supported platforms.' },
+              { name: 'ratingScore', type: 'number', desc: 'Normalized quality score (0–100).' }
+            ],
+            sampleResponse: {
+              id: 'vg-646570',
+              category: 'video',
+              title: 'Slay the Spire',
+              year: 2019,
+              source: 'azure_sql',
+              primarySource: 'steam',
+              tags: ['Roguelike Deckbuilder', 'Card Battler', 'Deckbuilding', 'Turn-Based'],
+              platforms: ['PC', 'Switch', 'PS4'],
+              ratingScore: 97.12
+            }
+          }
+        ]
+      },
+      {
+        id: 'group-recommend',
+        name: 'Recommendations & Steam Import',
+        description: 'IDF-weighted cosine similarity engine over Azure SQL catalogs and public Steam profile library + playtime importer with SQL caching.',
+        endpoints: [
+          {
+            id: 'POST-api-recommend',
+            method: 'POST',
+            path: 'api/recommend',
+            sampleCall: 'api/recommend',
+            swaggerHash: '#/Recommendations%20%26%20Steam%20Import/postRecommend',
+            summary: 'Computes IDF-weighted cosine similarity recommendations against the full Azure SQL catalog, weighting Steam likes by log10(playtime) and down-weighting dislikes.',
+            anon: true, input: true, gzip: true, cached: false, dbfirst: true,
+            uriParams: [], queryParams: [],
+            bodyParams: [
+              { name: 'category', type: 'string ("board" | "video")', required: true, desc: 'Target game catalog.' },
+              { name: 'liked', type: 'ShelfInputItem[]', required: true, desc: 'Games the user liked (with optional Steam playtimeHours).' },
+              { name: 'disliked', type: 'ShelfInputItem[]', required: false, desc: 'Games the user bounced off.' },
+              { name: 'dampenedTags', type: 'Record<string, number>', required: false, desc: 'Tag penalty counts from clicking "Less like this" to diversify away from over-represented genres.' },
+              { name: 'shuffleSeed', type: 'integer', required: false, def: '0', desc: 'Deterministic variety seed incremented by "Less like this" and "Show me new recommendations".' },
+              { name: 'limit', type: 'integer', required: false, def: '12', desc: 'Max recommendations to return (1–48).' }
+            ],
+            requestSample: {
+              category: 'video',
+              liked: [
+                { id: 'vg-646570', title: 'Slay the Spire', source: 'steam', playtimeHours: 120 },
+                { id: 'vg-2379780', title: 'Balatro', source: 'manual' }
+              ],
+              disliked: [{ id: 'vg-730', title: 'Counter-Strike 2' }],
+              limit: 6
+            },
+            statusCodes: [{ code: 200, desc: 'OK — Ranked recommendations with FitLabels and explanations.' }],
+            responseFields: [
+              { name: 'catalog_size', type: 'integer', desc: 'Total Azure SQL candidates evaluated.' },
+              { name: 'recommendations', type: 'Recommendation[]', desc: 'Ranked results with game, fitLabel ("Strong match" / "Good match" / "Worth a look"), reason, and sharedTags.' }
+            ],
+            sampleResponse: {
+              category: 'video',
+              catalog_size: 5942,
+              count: 6,
+              recommendations: [
+                {
+                  game: { id: 'vg-1102190', title: 'Monster Train', meta: '2020 · Shiny Shoe', tags: ['Roguelike Deckbuilder', 'Card Battler', 'Deckbuilding'] },
+                  score: 0.7412,
+                  fitLabel: 'Strong match',
+                  reason: 'Because you liked Slay the Spire and Balatro.',
+                  sharedTags: ['Roguelike Deckbuilder', 'Card Battler', 'Deckbuilding']
+                }
+              ]
+            }
+          },
+          {
+            id: 'POST-api-steam-import',
+            method: 'POST',
+            path: 'api/steam/import',
+            sampleCall: 'api/steam/import?status=1',
+            swaggerHash: '#/Recommendations%20%26%20Steam%20Import/postSteamImport',
+            summary: 'Resolves a public Steam username/URL/SteamID64, checks dbo.SteamProfileCache, pulls owned games & playtime, enriches tags from Azure SQL, and read-through caches uncatalogued played games via SteamSpy.',
+            anon: true, input: true, gzip: true, cached: true, dbfirst: true,
+            uriParams: [], queryParams: [],
+            bodyParams: [
+              { name: 'steamInput', type: 'string', required: true, desc: 'Steam vanity username, full profile URL, or 17-digit SteamID64.' },
+              { name: 'resync', type: 'boolean', required: false, def: 'false', desc: 'Set true to bypass dbo.SteamProfileCache.' }
+            ],
+            requestSample: { steamInput: 'robinwalker', resync: false },
+            statusCodes: [
+              { code: 200, desc: 'OK — Normalized Steam library and playtime hours.' },
+              { code: 403, desc: 'Profile or Game Details set to private/friends-only.' },
+              { code: 404, desc: 'Steam profile not found.' }
+            ],
+            responseFields: [
+              { name: 'profile', type: 'object', desc: '{ steamId64, personaName }.' },
+              { name: 'games', type: 'object[]', desc: 'Owned games sorted by playtimeForeverMinutes descending, enriched with SQL tags.' },
+              { name: 'totalGames', type: 'integer', desc: 'Total owned games.' },
+              { name: 'totalHours', type: 'integer', desc: 'Sum of hours played.' }
+            ],
+            sampleResponse: {
+              profile: { steamId64: '76561197960435530', personaName: 'Robin' },
+              totalGames: 245,
+              totalHours: 1840,
+              hasServerApiKey: true
+            }
+          }
+        ]
+      },
+      {
+        id: 'group-auth',
+        name: 'Passwordless Accounts & Cloud Sync',
+        description: 'Passwordless email magic-link sign-up / login via Azure Communication Services and persistent cloud sync for Board Games, Video Games, Future List (Interested In), and saved Recommendations in Azure SQL.',
+        endpoints: [
+          {
+            id: 'POST-api-auth-request-link',
+            method: 'POST',
+            path: 'api/auth/request-link',
+            sampleCall: 'api/auth/request-link',
+            swaggerHash: '#/Passwordless%20Accounts%20%26%20Cloud%20Sync/postAuthRequestLink',
+            summary: 'Sends a single-use passwordless Magic Login Link email via Azure Communication Services (no password required).',
+            anon: true, input: true, gzip: false, cached: false, dbfirst: true,
+            uriParams: [], queryParams: [],
+            bodyParams: [
+              { name: 'email', type: 'string (email)', required: true, desc: 'Recipient email address to sign up or log in.' },
+              { name: 'redirectPath', type: 'string', required: false, def: '/board-games', desc: 'Target route (/board-games or /video-games) after clicking the email link.' }
+            ],
+            requestSample: { email: 'reader@example.com', redirectPath: '/board-games' },
+            statusCodes: [
+              { code: 200, desc: 'OK — Single-use login link emailed via Azure Communication Services.' },
+              { code: 429, desc: 'Too Many Requests — Rate limit exceeded.' }
+            ],
+            responseFields: [
+              { name: 'ok', type: 'boolean', desc: 'true when queued for delivery.' },
+              { name: 'message', type: 'string', desc: 'User-facing confirmation message.' }
+            ],
+            sampleResponse: { ok: true, email: 'reader@example.com', message: 'We emailed a one-time login link to reader@example.com.' }
+          },
+          {
+            id: 'POST-api-auth-verify-link',
+            method: 'POST',
+            path: 'api/auth/verify-link',
+            sampleCall: 'api/auth/verify-link',
+            swaggerHash: '#/Passwordless%20Accounts%20%26%20Cloud%20Sync/postAuthVerifyLink',
+            summary: 'Verifies and consumes a single-use magic_token against dbo.MagicLinkToken, creates/loads dbo.AppUser, and returns a 30-day Bearer session token + saved cloud state.',
+            anon: true, input: true, gzip: false, cached: false, dbfirst: true,
+            uriParams: [], queryParams: [],
+            bodyParams: [
+              { name: 'token', type: 'string', required: true, desc: 'One-time magic_token from the login link query parameter.' }
+            ],
+            requestSample: { token: 'sample_magic_token' },
+            statusCodes: [
+              { code: 200, desc: 'OK — Authenticated sessionToken and saved user state.' },
+              { code: 401, desc: 'Expired or already-consumed magic link.' }
+            ],
+            responseFields: [
+              { name: 'sessionToken', type: 'string', desc: 'HMAC-signed 30-day Bearer token.' },
+              { name: 'user', type: 'object', desc: '{ userId, email }.' },
+              { name: 'state', type: 'object', desc: 'Saved boardItems, videoItems, steamMeta, and savedRecommendations.' }
+            ],
+            sampleResponse: { ok: true, user: { userId: 1, email: 'reader@example.com' } }
+          },
+          {
+            id: 'GET-api-user-state',
+            method: 'GET',
+            path: 'api/user/state',
+            sampleCall: 'api/user/state',
+            swaggerHash: '#/Passwordless%20Accounts%20%26%20Cloud%20Sync/getUserState',
+            summary: 'Loads the signed-in user\'s saved Board Games shelf, Video Games shelf, Future List (Interested In), Steam metadata, and saved Recommendations from Azure SQL (Bearer auth).',
+            anon: false, input: false, gzip: true, cached: false, dbfirst: true,
+            uriParams: [], queryParams: [], bodyParams: [],
+            statusCodes: [
+              { code: 200, desc: 'OK — User shelves, Future List, and saved recommendations.' },
+              { code: 401, desc: 'Missing or expired Authorization: Bearer token.' }
+            ],
+            responseFields: [
+              { name: 'user', type: 'object', desc: '{ userId, email }.' },
+              { name: 'state', type: 'object', desc: '{ boardItems, videoItems, steamMeta, savedRecommendations }.' }
+            ],
+            sampleResponse: { ok: true, user: { userId: 1, email: 'reader@example.com' }, state: { boardItems: [], videoItems: [] } }
+          },
+          {
+            id: 'POST-api-user-state',
+            method: 'POST',
+            path: 'api/user/state',
+            sampleCall: 'api/user/state',
+            swaggerHash: '#/Passwordless%20Accounts%20%26%20Cloud%20Sync/postUserState',
+            summary: 'Saves the signed-in user\'s Board Games, Video Games, Future List (Interested In), and latest Recommendations snapshot to Azure SQL (Bearer auth).',
+            anon: false, input: true, gzip: false, cached: false, dbfirst: true,
+            uriParams: [], queryParams: [],
+            bodyParams: [
+              { name: 'category', type: 'string ("board" | "video")', required: false, desc: 'Single category to persist (or pass boardItems + videoItems together).' },
+              { name: 'items', type: 'ShelfItem[]', required: false, desc: 'Liked, Disliked, Interested In (Future List), and Steam shelf items.' },
+              { name: 'recommendations', type: 'Recommendation[]', required: false, desc: 'Current recommendation cards to snapshot in dbo.UserRecommendationSnapshot.' }
+            ],
+            requestSample: { category: 'board', items: [], recommendations: [] },
+            statusCodes: [{ code: 200, desc: 'OK — Persisted in Azure SQL.' }],
+            responseFields: [{ name: 'savedItems', type: 'integer', desc: 'Count of shelf + Future List items saved.' }],
+            sampleResponse: { ok: true, savedItems: 8 }
+          }
+        ]
+      },
+      {
+        id: 'group-admin',
+        name: 'Catalog Ingestion & Tooling',
+        description: 'Protected on-demand scraper ingestion plus OpenAPI 3.0 and Postman v2.1 downloads.',
+        endpoints: [
+          {
+            id: 'POST-api-sync-catalog',
+            method: 'POST',
+            path: 'api/sync-catalog',
+            sampleCall: 'api/sync-catalog',
+            swaggerHash: '#/Catalog%20Ingestion%20%26%20Tooling/postSyncCatalog',
+            summary: 'Protected admin endpoint (requires x-functions-key) that queries Twitch/IGDB, Steam/SteamSpy, and BGG for new releases and upserts them into dbo.Game.',
+            anon: false, input: true, gzip: false, cached: false, dbfirst: false,
+            uriParams: [], queryParams: [],
+            bodyParams: [
+              { name: 'source', type: 'string ("all" | "igdb" | "steam" | "bgg")', required: false, def: 'all', desc: 'External source(s) to poll.' },
+              { name: 'query', type: 'string', required: false, def: 'RPG', desc: 'Search topic or franchise to ingest.' }
+            ],
+            requestSample: { source: 'all', query: 'Metroid' },
+            statusCodes: [
+              { code: 200, desc: 'OK — Discovered games upserted into Azure SQL.' },
+              { code: 401, desc: 'Unauthorized — Missing or invalid x-functions-key.' }
+            ],
+            responseFields: [
+              { name: 'status', type: 'string', desc: '"ok".' },
+              { name: 'fetched', type: 'integer', desc: 'Records retrieved from external APIs.' },
+              { name: 'processed', type: 'integer', desc: 'Records upserted into dbo.Game.' }
+            ],
+            sampleResponse: { status: 'ok', query: 'Metroid', fetched: 16, processed: 16 }
+          },
+          {
+            id: 'GET-api-openapi',
+            method: 'GET',
+            path: 'api/openapi.json',
+            sampleCall: 'api/openapi.json',
+            swaggerHash: '#/Catalog%20Ingestion%20%26%20Tooling/getOpenApiSpec',
+            summary: 'Returns the OpenAPI 3.0.3 JSON specification powering Swagger UI and client code generators.',
+            anon: true, input: false, gzip: true, cached: false, dbfirst: false,
+            uriParams: [], queryParams: [], bodyParams: [],
+            statusCodes: [{ code: 200, desc: 'OK — OpenAPI 3.0 JSON.' }],
+            responseFields: [
+              { name: 'openapi', type: 'string', desc: '"3.0.3".' },
+              { name: 'paths', type: 'object', desc: 'All REST routes and schemas.' }
+            ],
+            sampleResponse: { openapi: '3.0.3', info: { title: 'Nextplay Game Intelligence API', version: '2.0.0' } }
+          }
+        ]
+      }
+    ];
+
+    var ENDPOINT_BY_ID = {};
+    API_GROUPS.forEach(function (g) {
+      var opt = document.createElement('option');
+      opt.value = g.id;
+      opt.textContent = g.name;
+      document.getElementById('group-jump').appendChild(opt);
+      g.endpoints.forEach(function (ep) {
+        ep._group = g;
+        ENDPOINT_BY_ID[ep.id] = ep;
+      });
+    });
+
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function syntaxHighlightJson(obj) {
+      var json = typeof obj === 'string' ? obj : JSON.stringify(obj, null, 2);
+      json = esc(json);
+      return json.replace(/("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g, function (match) {
+        var cls = 'json-num';
+        if (/^"/.test(match)) {
+          cls = /:$/.test(match) ? 'json-key' : 'json-str';
+        } else if (/true|false/.test(match)) {
+          cls = 'json-bool';
+        } else if (/null/.test(match)) {
+          cls = 'json-null';
+        }
+        return '<span class="' + cls + '">' + match + '</span>';
+      });
+    }
+
+    function badgesHtml(ep) {
+      var b = [];
+      b.push(ep.anon ? '<span class="ep-badge ep-anon">ANON</span>' : '<span class="ep-badge ep-auth">FUNC_KEY</span>');
+      if (ep.dbfirst) b.push('<span class="ep-badge ep-dbfirst">DB_FIRST</span>');
+      if (ep.input)   b.push('<span class="ep-badge ep-input">INPUT</span>');
+      if (ep.gzip)    b.push('<span class="ep-badge ep-gzip">GZIP</span>');
+      if (ep.cached)  b.push('<span class="ep-badge ep-cached">CACHED</span>');
+      return b.join('');
+    }
+
+    var activeMethods = {};
+    var activeAttrs = {};
+    var allExpanded = true;
+
+    function toggleTheme() {
+      var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('nextplay_help_theme', 'light');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('nextplay_help_theme', 'dark');
+      }
+    }
+
+    function toggleEnvCard() {
+      var body = document.getElementById('env-card-body');
+      var chev = document.getElementById('env-card-chevron');
+      var hidden = body.style.display === 'none';
+      body.style.display = hidden ? 'grid' : 'none';
+      chev.innerHTML = hidden ? '&#9650; Collapse' : '&#9660; Expand';
+    }
+
+    function openHelpModal()  { document.getElementById('help-modal-overlay').classList.add('open'); }
+    function closeHelpModal() { document.getElementById('help-modal-overlay').classList.remove('open'); }
+
+    function toggleMethodFilter(btn) {
+      var m = btn.dataset.method;
+      if (activeMethods[m]) delete activeMethods[m]; else activeMethods[m] = true;
+      btn.classList.toggle('active', !!activeMethods[m]);
+      filterEndpoints();
+    }
+
+    function toggleAttrFilter(btn) {
+      var a = btn.dataset.attr;
+      if (activeAttrs[a]) delete activeAttrs[a]; else activeAttrs[a] = true;
+      btn.classList.toggle('active', !!activeAttrs[a]);
+      filterEndpoints();
+    }
+
+    function clearAllFilters() {
+      document.getElementById('endpoint-search').value = '';
+      activeMethods = {};
+      activeAttrs = {};
+      document.querySelectorAll('.method-chip').forEach(function (c) { c.classList.remove('active'); });
+      filterEndpoints();
+    }
+
+    function getFavorites() {
+      try { return JSON.parse(localStorage.getItem('nextplay_api_favs') || '[]'); } catch(e) { return []; }
+    }
+    function toggleFavorite(epId) {
+      var favs = getFavorites();
+      var idx = favs.indexOf(epId);
+      if (idx >= 0) favs.splice(idx, 1); else favs.push(epId);
+      localStorage.setItem('nextplay_api_favs', JSON.stringify(favs));
+      renderGroupsIndex();
+    }
+    function recordRecent(epId) {
+      try {
+        var rec = JSON.parse(localStorage.getItem('nextplay_api_recent') || '[]').filter(function (x) { return x !== epId; });
+        rec.unshift(epId);
+        localStorage.setItem('nextplay_api_recent', JSON.stringify(rec.slice(0, 6)));
+      } catch(e) {}
+    }
+
+    function renderQuickStrips() {
+      var favs = getFavorites().filter(function (id) { return !!ENDPOINT_BY_ID[id]; });
+      var favBox = document.getElementById('favorites-strip');
+      if (favs.length) {
+        favBox.style.display = 'block';
+        favBox.innerHTML = '<div class="section-header-row"><span class="recent-header">&#9733; Favorites</span>' +
+          '<button class="section-clear-btn" onclick="localStorage.removeItem(\'nextplay_api_favs\');renderGroupsIndex()">Clear all</button></div>' +
+          '<div class="recent-list">' + favs.map(function (id) {
+            var ep = ENDPOINT_BY_ID[id];
+            return '<span class="recent-item"><a href="#api/' + ep.id + '"><span class="method-badge method-' + ep.method.toLowerCase() + '">' + ep.method + '</span><span>' + esc(ep.path) + '</span></a>' +
+              '<button class="item-remove-btn" onclick="toggleFavorite(\'' + ep.id + '\')">&times;</button></span>';
+          }).join('') + '</div>';
+      } else {
+        favBox.style.display = 'none';
+      }
+
+      var rec = [];
+      try { rec = JSON.parse(localStorage.getItem('nextplay_api_recent') || '[]').filter(function (id) { return !!ENDPOINT_BY_ID[id]; }); } catch(e) {}
+      var recBox = document.getElementById('recent-strip');
+      if (rec.length) {
+        recBox.style.display = 'block';
+        recBox.innerHTML = '<div class="section-header-row"><span class="recent-header">Recently Viewed</span>' +
+          '<button class="section-clear-btn" onclick="localStorage.removeItem(\'nextplay_api_recent\');renderQuickStrips()">Clear</button></div>' +
+          '<div class="recent-list">' + rec.map(function (id) {
+            var ep = ENDPOINT_BY_ID[id];
+            return '<span class="recent-item"><a href="#api/' + ep.id + '"><span class="method-badge method-' + ep.method.toLowerCase() + '">' + ep.method + '</span><span>' + esc(ep.path) + '</span></a></span>';
+          }).join('') + '</div>';
+      } else {
+        recBox.style.display = 'none';
+      }
+    }
+
+    function matchesFilters(ep, q) {
+      var mKeys = Object.keys(activeMethods);
+      if (mKeys.length && !activeMethods[ep.method]) return false;
+      if (activeAttrs.anon && !ep.anon) return false;
+      if (activeAttrs.auth && ep.anon) return false;
+      if (activeAttrs.dbfirst && !ep.dbfirst) return false;
+      if (activeAttrs.gzip && !ep.gzip) return false;
+      if (activeAttrs.cached && !ep.cached) return false;
+      if (!q) return true;
+      var hay = (ep.method + ' ' + ep.path + ' ' + ep.summary + ' ' + ep._group.name).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    }
+
+    function renderGroupsIndex() {
+      var q = (document.getElementById('endpoint-search').value || '').trim().toLowerCase();
+      var favs = getFavorites();
+      var totalShown = 0;
+      var totalAll = 0;
+
+      var html = API_GROUPS.map(function (g) {
+        totalAll += g.endpoints.length;
+        var matched = g.endpoints.filter(function (ep) { return matchesFilters(ep, q); });
+        if (!matched.length) return '';
+        totalShown += matched.length;
+
+        return '<section id="wrap-' + g.id + '">' +
+          '<div class="group-header-row">' +
+            '<button class="group-toggle" id="toggle-' + g.id + '" onclick="toggleGroup(\'' + g.id + '\')" aria-label="Toggle group">' +
+              '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>' +
+            '</button>' +
+            '<h2>' + esc(g.name) + '</h2>' +
+          '</div>' +
+          '<p class="group-desc">' + esc(g.description) + '</p>' +
+          '<table class="help-page-table" id="tbl-' + g.id + '">' +
+            '<thead><tr><th class="api-name">API</th><th class="api-documentation">Description</th></tr></thead>' +
+            '<tbody>' +
+              matched.map(function (ep) {
+                var starred = favs.indexOf(ep.id) !== -1;
+                var fullUrl = getApiOrigin() + '/' + ep.sampleCall;
+                return '<tr class="api-row">' +
+                  '<td class="api-name">' +
+                    '<div class="api-name-row">' +
+                      '<a href="#api/' + ep.id + '">' +
+                        '<span class="method-badge method-' + ep.method.toLowerCase() + '">' + ep.method + '</span>' +
+                        '<span class="api-path">/' + esc(ep.path) + '</span>' +
+                      '</a>' +
+                      '<button class="row-copy-btn" onclick="copyText(this, \'' + fullUrl + '\', \'Copy\')" title="Copy full URL">Copy</button>' +
+                      '<button class="row-star-btn ' + (starred ? 'starred' : '') + '" onclick="toggleFavorite(\'' + ep.id + '\')" title="Star favorite">&#9733;</button>' +
+                    '</div>' +
+                    '<div class="ep-badges">' + badgesHtml(ep) + '</div>' +
+                  '</td>' +
+                  '<td class="api-documentation">' + esc(ep.summary) + '</td>' +
+                '</tr>';
+              }).join('') +
+            '</tbody>' +
+          '</table>' +
+        '</section>';
+      }).join('');
+
+      document.getElementById('groups-container').innerHTML = html;
+      document.getElementById('no-results-msg').style.display = totalShown ? 'none' : 'block';
+      var hasActive = q || Object.keys(activeMethods).length || Object.keys(activeAttrs).length;
+      document.getElementById('clear-filters-btn').style.display = hasActive ? '' : 'none';
+      document.getElementById('match-count').textContent = totalShown + ' of ' + totalAll + ' endpoints';
+      renderQuickStrips();
+    }
+
+    function filterEndpoints() { renderGroupsIndex(); }
+
+    function toggleGroup(gid) {
+      var tbl = document.getElementById('tbl-' + gid);
+      var btn = document.getElementById('toggle-' + gid);
+      var hidden = tbl.style.display === 'none';
+      tbl.style.display = hidden ? '' : 'none';
+      btn.classList.toggle('collapsed', !hidden);
+    }
+
+    function toggleAllGroups() {
+      allExpanded = !allExpanded;
+      API_GROUPS.forEach(function (g) {
+        var t = document.getElementById('tbl-' + g.id);
+        var b = document.getElementById('toggle-' + g.id);
+        if (t && b) {
+          t.style.display = allExpanded ? '' : 'none';
+          b.classList.toggle('collapsed', !allExpanded);
+        }
+      });
+      document.getElementById('toggle-all-btn').textContent = allExpanded ? 'Collapse all' : 'Expand all';
+    }
+
+    function jumpToGroup(sel) {
+      if (!sel.value) return;
+      var wrap = document.getElementById('wrap-' + sel.value);
+      if (wrap) wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      sel.value = '';
+    }
+
+    var currentSnippetLang = 'curl';
+
+    function buildCodeSnippet(ep, lang) {
+      var fullUrl = getApiOrigin() + '/' + ep.sampleCall;
+      var hasAuth = !ep.anon;
+      var bodyStr = ep.requestSample ? JSON.stringify(ep.requestSample) : null;
+
+      if (lang === 'curl') {
+        var lines = ['curl -X ' + ep.method + ' "' + fullUrl + '" \\', '  -H "Accept: application/json" \\', '  --compressed'];
+        if (hasAuth) lines.splice(2, 0, '  -H "x-functions-key: <YOUR_AZURE_FUNCTION_KEY>" \\');
+        if (bodyStr && ep.method === 'POST') lines.push('  -H "Content-Type: application/json" \\\n  -d \'' + bodyStr + '\'');
+        return lines.join('\n');
+      }
+      if (lang === 'fetch') {
+        var opts = { method: ep.method, headers: { Accept: 'application/json' } };
+        if (hasAuth) opts.headers['x-functions-key'] = '<YOUR_AZURE_FUNCTION_KEY>';
+        if (bodyStr && ep.method === 'POST') opts.headers['Content-Type'] = 'application/json';
+        return 'const response = await fetch("' + fullUrl + '", ' + JSON.stringify(opts, null, 2) + ');\nconst data = await response.json();\nconsole.log(data);';
+      }
+      if (lang === 'python') {
+        var h = hasAuth ? '{"Accept": "application/json", "x-functions-key": "<YOUR_AZURE_FUNCTION_KEY>"}' : '{"Accept": "application/json"}';
+        return 'import requests\n\nresp = requests.' + ep.method.toLowerCase() + '(\n    "' + fullUrl + '",\n    headers=' + h + (ep.requestSample && ep.method === 'POST' ? ',\n    json=' + JSON.stringify(ep.requestSample) : '') + ',\n    timeout=30,\n)\nresp.raise_for_status()\nprint(resp.json())';
+      }
+      if (lang === 'pwsh') {
+        var ph = hasAuth ? '@{ "Accept" = "application/json"; "x-functions-key" = "<YOUR_AZURE_FUNCTION_KEY>" }' : '@{ "Accept" = "application/json" }';
+        return '$headers = ' + ph + '\n$data = Invoke-RestMethod -Method ' + ep.method + ' -Uri "' + fullUrl + '" -Headers $headers' + (bodyStr && ep.method === 'POST' ? " -ContentType 'application/json' -Body '" + bodyStr + "'" : '') + '\n$data | ConvertTo-Json -Depth 6';
+      }
+      return fullUrl;
+    }
+
+    function switchSnippetTab(epId, lang) {
+      currentSnippetLang = lang;
+      var ep = ENDPOINT_BY_ID[epId];
+      document.querySelectorAll('.snippet-tab').forEach(function (b) {
+        b.classList.toggle('active', b.dataset.lang === lang);
+      });
+      document.getElementById('detail-code-pre').textContent = buildCodeSnippet(ep, lang);
+    }
+
+    async function fetchLiveSampleIntoBox(epId, btn) {
+      var ep = ENDPOINT_BY_ID[epId];
+      if (!ep.anon) return;
+      var orig = btn.textContent;
+      btn.textContent = 'Querying Live SQL...';
+      btn.disabled = true;
+      try {
+        var t0 = performance.now();
+        var fetchUrl = getApiOrigin() + '/' + ep.sampleCall;
+        var fetchOpts = { method: ep.requestSample ? ep.method : 'GET', headers: { Accept: 'application/json' } };
+        if (ep.requestSample && ep.method === 'POST' && ep.sampleCall.indexOf('?status=1') === -1) {
+          fetchOpts.headers['Content-Type'] = 'application/json';
+          fetchOpts.body = JSON.stringify(ep.requestSample);
+        }
+        var r = await fetch(fetchUrl, fetchOpts);
+        var data = await r.json();
+        var ms = Math.round(performance.now() - t0);
+        var preview = JSON.parse(JSON.stringify(data));
+        Object.keys(preview).forEach(function (k) {
+          if (Array.isArray(preview[k]) && preview[k].length > 5) {
+            var totalLen = preview[k].length;
+            preview[k] = preview[k].slice(0, 4);
+            preview[k].push('... (' + (totalLen - 4).toLocaleString() + ' additional live items omitted in preview)');
+          }
+        });
+        document.getElementById('detail-sample-pre').innerHTML = syntaxHighlightJson(preview);
+        document.getElementById('detail-live-meta').textContent = 'Live HTTP ' + r.status + ' in ' + ms + ' ms';
+      } catch (e) {
+        alert('Live fetch error: ' + e.message);
+      } finally {
+        btn.textContent = orig;
+        btn.disabled = false;
+      }
+    }
+
+    function renderEndpointDetail(ep) {
+      recordRecent(ep.id);
+      var swUrl = (isOnFuncHost ? '/api/swagger-ui.html' : '/swagger-ui.html') + (ep.swaggerHash || '');
+      var fullSampleUrl = getApiOrigin() + '/' + ep.sampleCall;
+
+      var paramRows = function (arr) {
+        if (!arr || !arr.length) return '<p style="color:var(--text-3)">None.</p>';
+        return '<table class="help-page-table"><thead><tr><th style="width:20%">Name</th><th style="width:45%">Description</th><th style="width:18%">Type</th><th style="width:17%">Default / Rules</th></tr></thead><tbody>' +
+          arr.map(function (p) {
+            return '<tr><td><code><strong>' + esc(p.name) + '</strong></code>' + (p.required ? '<span class="required-star">*</span>' : '') + '</td>' +
+              '<td>' + esc(p.desc) + '</td>' +
+              '<td class="parameter-type">' + esc(p.type) + '</td>' +
+              '<td>' + (p.required ? '<strong>Required</strong>' : 'Optional' + (p.def ? ' (default: <code>' + esc(p.def) + '</code>)' : '')) + '</td></tr>';
+          }).join('') + '</tbody></table>';
+      };
+
+      var html =
+        '<nav class="breadcrumb">' +
+          '<a href="#">API Help Home</a><span class="breadcrumb-sep">&rsaquo;</span>' +
+          '<span>' + esc(ep._group.name) + '</span>' +
+          '<span class="breadcrumb-sep">&rsaquo;</span><span class="breadcrumb-current">' + ep.method + ' /' + esc(ep.path) + '</span>' +
+        '</nav>' +
+        '<a class="back-link" href="#">&larr; Back to API Help</a>' +
+        '<div class="detail-title">' +
+          '<span class="method-badge method-' + ep.method.toLowerCase() + '">' + ep.method + '</span>' +
+          '<span class="detail-path">/' + esc(ep.path) + '</span>' +
+        '</div>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">' +
+          '<button class="copy-btn" onclick="copyText(this, \'' + fullSampleUrl + '\', \'Copy URL\')">Copy URL</button>' +
+          '<button class="copy-btn" onclick="copyText(this, buildCodeSnippet(ENDPOINT_BY_ID[\'' + ep.id + '\'], \'curl\'), \'Copy as cURL\')">Copy as cURL</button>' +
+          '<button class="copy-btn" onclick="copyText(this, buildCodeSnippet(ENDPOINT_BY_ID[\'' + ep.id + '\'], \'fetch\'), \'Copy as fetch()\')">Copy as fetch()</button>' +
+          '<a class="copy-btn copy-btn-primary" href="' + swUrl + '">Test Live in Swagger UI &#x2197;</a>' +
+        '</div>' +
+        '<div class="ep-badges" style="margin-bottom:16px">' + badgesHtml(ep) + '</div>' +
+        '<p style="font-size:15px;line-height:1.6">' + esc(ep.summary) + '</p>' +
+        '<h2 class="detail-h2">Request Information</h2>' +
+        '<h3 class="detail-h3">URI / Path Parameters</h3>' + paramRows(ep.uriParams) +
+        '<h3 class="detail-h3">Query String Parameters</h3>' + paramRows(ep.queryParams) +
+        '<h3 class="detail-h3">Body Parameters</h3>' + paramRows(ep.bodyParams) +
+        (ep.requestSample ? (
+          '<div class="sample-header">application/json (Request Body Sample)</div>' +
+          '<div class="sample-content"><pre>' + syntaxHighlightJson(ep.requestSample) + '</pre></div>'
+        ) : '') +
+        '<h2 class="detail-h2">How to Call (Ready-to-Run Code Snippets)</h2>' +
+        '<div class="snippet-tabs">' +
+          '<button class="snippet-tab ' + (currentSnippetLang==='curl'?'active':'') + '" data-lang="curl" onclick="switchSnippetTab(\'' + ep.id + '\',\'curl\')">cURL</button>' +
+          '<button class="snippet-tab ' + (currentSnippetLang==='fetch'?'active':'') + '" data-lang="fetch" onclick="switchSnippetTab(\'' + ep.id + '\',\'fetch\')">JavaScript fetch()</button>' +
+          '<button class="snippet-tab ' + (currentSnippetLang==='python'?'active':'') + '" data-lang="python" onclick="switchSnippetTab(\'' + ep.id + '\',\'python\')">Python (requests)</button>' +
+          '<button class="snippet-tab ' + (currentSnippetLang==='pwsh'?'active':'') + '" data-lang="pwsh" onclick="switchSnippetTab(\'' + ep.id + '\',\'pwsh\')">PowerShell</button>' +
+        '</div>' +
+        '<div class="sample-content">' +
+          '<div class="sample-actions"><button class="copy-btn" onclick="copyText(this, document.getElementById(\'detail-code-pre\').textContent, \'Copy Snippet\')">Copy Snippet</button></div>' +
+          '<pre id="detail-code-pre">' + esc(buildCodeSnippet(ep, currentSnippetLang)) + '</pre>' +
+        '</div>' +
+        '<h2 class="detail-h2">Response Information</h2>' +
+        '<h3 class="detail-h3">HTTP Status Codes</h3>' +
+        '<table class="help-page-table"><thead><tr><th style="width:15%">HTTP Status</th><th>Meaning</th></tr></thead><tbody>' +
+          ep.statusCodes.map(function (s) { return '<tr><td><code><strong>' + s.code + '</strong></code></td><td>' + esc(s.desc) + '</td></tr>'; }).join('') +
+        '</tbody></table>' +
+        '<h3 class="detail-h3">Response Payload Schema (JSON Fields)</h3>' +
+        '<table class="help-page-table"><thead><tr><th style="width:26%">Field</th><th style="width:22%">Type</th><th>Description</th></tr></thead><tbody>' +
+          ep.responseFields.map(function (f) { return '<tr><td><code><strong>' + esc(f.name) + '</strong></code></td><td class="parameter-type">' + esc(f.type) + '</td><td>' + esc(f.desc) + '</td></tr>'; }).join('') +
+        '</tbody></table>' +
+        '<h3 class="detail-h3">Sample Response</h3>' +
+        '<div class="sample-header"><span>application/json</span><span id="detail-live-meta" style="font-weight:400;font-size:11.5px;opacity:.85"></span></div>' +
+        '<div class="sample-content">' +
+          '<div class="sample-actions">' +
+            (ep.anon ? '<button class="copy-btn copy-btn-primary" onclick="fetchLiveSampleIntoBox(\'' + ep.id + '\', this)">&#9889; Fetch Live SQL Response</button>' : '') +
+            '<button class="copy-btn" onclick="copyText(this, document.getElementById(\'detail-sample-pre\').textContent, \'Copy JSON\')">Copy JSON</button>' +
+          '</div>' +
+          '<pre id="detail-sample-pre">' + syntaxHighlightJson(ep.sampleResponse) + '</pre>' +
+        '</div>';
+
+      var dv = document.getElementById('detail-view');
+      dv.innerHTML = html;
+      document.getElementById('index-view').style.display = 'none';
+      dv.style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleRoute() {
+      var h = window.location.hash || '';
+      if (h.indexOf('#api/') === 0) {
+        var epId = decodeURIComponent(h.slice(5));
+        var ep = ENDPOINT_BY_ID[epId];
+        if (ep) { renderEndpointDetail(ep); return; }
+      }
+      document.getElementById('detail-view').style.display = 'none';
+      document.getElementById('index-view').style.display = 'block';
+      renderQuickStrips();
+    }
+    window.addEventListener('hashchange', handleRoute);
+
+    function copyText(btn, text, resetLabel) {
+      navigator.clipboard.writeText(text).then(function () {
+        var prev = resetLabel || btn.innerHTML;
+        btn.classList.add('copied');
+        if (resetLabel) btn.textContent = 'Copied!';
+        setTimeout(function () { btn.classList.remove('copied'); if (resetLabel) btn.textContent = prev; }, 1800);
+      });
+    }
+
+    function downloadJson(obj, filename) {
+      var blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    }
+
+    function generatePostmanCollection() {
+      window.location.href = getApiOrigin() + '/api/postman/collection';
+    }
+    function generateEnvironment() {
+      window.location.href = getApiOrigin() + '/api/postman/environment';
+    }
+    function generateNewmanConfig(btn) {
+      downloadJson({
+        collection: 'Nextplay_Game_API.postman_collection.json',
+        environment: 'Nextplay_Game_API.postman_environment.json',
+        reporters: ['cli', 'json']
+      }, 'Nextplay_Game_API.newman-config.json');
+    }
+
+    document.addEventListener('keydown', function (e) {
+      var searchEl = document.getElementById('endpoint-search');
+      if (e.key === '/' && document.activeElement !== searchEl && document.getElementById('index-view').style.display !== 'none') {
+        e.preventDefault(); searchEl.focus();
+      } else if (e.key === 'Escape') {
+        closeHelpModal();
+        if (document.activeElement === searchEl) { searchEl.value = ''; filterEndpoints(); searchEl.blur(); }
+      }
+    });
+
+    renderGroupsIndex();
+    handleRoute();
+  </script>
+</body>
+</html>

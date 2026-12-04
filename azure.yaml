@@ -1,0 +1,10 @@
+name: nextplay-gamerecommendation
+metadata:
+  template: azd-init
+
+services:
+  web:
+    project: .
+    language: ts
+    host: staticwebapp
+    dist: dist

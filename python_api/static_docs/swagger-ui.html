@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Nextplay Game Intelligence API &ndash; Swagger UI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fafafa; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: #1b1b1b;
+      padding: 9px 18px;
+      font-size: 13px;
+      color: #ccc;
+    }
+    .top-bar a { color: #7eb8f7; text-decoration: none; font-weight: 500; }
+    .top-bar a:hover { text-decoration: underline; }
+    .top-bar-sep { color: #555; }
+    .top-bar-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+    .top-pill-btn {
+      background: transparent;
+      border: 1px solid #ff6c37;
+      color: #ff8559 !important;
+      border-radius: 4px;
+      padding: 3px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none !important;
+      transition: background .15s, color .15s;
+    }
+    .top-pill-btn:hover { background: #ff6c37; color: #fff !important; }
+
+    .sql-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #fff8e1;
+      border-left: 4px solid #f9a825;
+      color: #5d4037;
+      font-size: 13px;
+      padding: 9px 16px;
+    }
+    .sql-banner.ready {
+      background: #e8f5e9;
+      border-left-color: #43a047;
+      color: #1b5e20;
+    }
+    .sql-banner .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #f9a825;
+      flex-shrink: 0;
+      margin-top: 5px;
+    }
+    .sql-banner.ready .dot { background: #43a047; }
+    .sql-banner strong { font-weight: 600; }
+    .sql-banner code {
+      background: rgba(0,0,0,.08);
+      border-radius: 3px;
+      padding: 1px 5px;
+      font-family: monospace;
+      font-size: 12px;
+    }
+    .sql-banner .banner-body { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+
+    .info-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #e3f2fd;
+      border-left: 4px solid #1976d2;
+      color: #0d3463;
+      font-size: 13px;
+      padding: 9px 16px;
+    }
+    .info-banner .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #1976d2;
+      flex-shrink: 0;
+      margin-top: 5px;
+    }
+    .info-banner code {
+      background: rgba(0,0,0,.08);
+      border-radius: 3px;
+      padding: 1px 5px;
+      font-family: monospace;
+      font-size: 12px;
+    }
+    .info-banner .banner-body { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+
+    .banner-controls {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .banner-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 13px;
+      line-height: 1;
+      opacity: 0.65;
+      color: inherit;
+    }
+    .banner-btn:hover { opacity: 1; background: rgba(0,0,0,.08); }
+    .banner-collapsed .banner-body,
+    .banner-collapsed .dot { display: none !important; }
+    .banner-collapsed { padding: 5px 16px; }
+    .banner-collapsed .banner-summary {
+      display: flex !important;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      opacity: 0.85;
+    }
+    .banner-summary { display: none; }
+
+    .swagger-ui .info { margin: 20px 0 10px; }
+    .swagger-ui .info .markdown p,
+    .swagger-ui .info .markdown li { font-size: 13px; line-height: 1.55; margin: 3px 0; }
+    .swagger-ui .info .markdown h3 { font-size: 15px; margin: 10px 0 3px; }
+    .info-toggle-btn {
+      background: none; border: 1px solid rgba(59,65,81,.35); border-radius: 3px;
+      color: #3b4151; cursor: pointer; font-size: 11px; line-height: 1;
+      padding: 3px 7px; margin-left: 10px; vertical-align: middle; opacity: .75;
+    }
+    .info-toggle-btn:hover { opacity: 1; background: rgba(0,0,0,.05); }
+
+    .entity-picker {
+      display: block;
+      width: 100%;
+      max-width: 420px;
+      padding: 6px 8px;
+      margin-bottom: 6px;
+      border: 1px solid #d9d9d9;
+      border-radius: 4px;
+      font-size: 13px;
+      font-family: inherit;
+      color: #3b4151;
+      background: #fff;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0,0,0,.08);
+    }
+    .entity-picker:focus {
+      outline: none;
+      border-color: #61affe;
+      box-shadow: 0 0 0 2px rgba(97,175,254,.25);
+    }
+    .entity-picker-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      color: #6b7280;
+      margin-bottom: 3px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <a id="hub-link" href="/board-games">&larr; Nextplay Hub</a>
+    <span class="top-bar-sep">|</span>
+    <a id="help-link" href="/help">&larr; API Help Page</a>
+    <span class="top-bar-sep">|</span>
+    <span style="color:#fff;font-weight:600">Nextplay Game API &ndash; Swagger UI</span>
+    <span class="top-bar-sep">|</span>
+    <a id="spec-link" href="https://nextplay-gamerec-func.azurewebsites.net/api/openapi.json" target="_blank">OpenAPI Spec (JSON)</a>
+    <div class="top-bar-right">
+      <a id="postman-col-link" class="top-pill-btn" href="https://nextplay-gamerec-func.azurewebsites.net/api/postman/collection" download="Nextplay_Game_API.postman_collection.json">&darr; Postman Collection</a>
+      <a id="postman-env-link" class="top-pill-btn" href="https://nextplay-gamerec-func.azurewebsites.net/api/postman/environment" download="Nextplay_Game_API.postman_environment.json">&darr; Environment</a>
+    </div>
+  </div>
+
+  <div class="sql-banner" id="sql-banner">
+    <div class="dot"></div>
+    <div class="banner-body" id="sql-banner-body">
+      <span>
+        <strong>Checking Live Azure SQL API connectivity&hellip;</strong>
+        Pinging <code>GET /api/health</code> on <code>nextplay-gamerec-func.azurewebsites.net</code>.
+      </span>
+    </div>
+    <div class="banner-summary" id="sql-banner-summary">&#9679; Live Azure SQL Status (click &#9660; to expand)</div>
+    <div class="banner-controls">
+      <button class="banner-btn" onclick="toggleBanner('sql-banner','nextplaySwaggerSqlCollapsed')" title="Collapse">&#9660;</button>
+    </div>
+  </div>
+
+  <div class="info-banner banner-collapsed" id="guide-banner">
+    <div class="dot"></div>
+    <div class="banner-body">
+      <span>
+        <strong>Interactive API Testing &amp; Read-Through SQL Caching:</strong>
+        All catalog, search, recommendation, and public Steam import endpoints are public (<code>AuthLevel.ANONYMOUS</code>) with CORS (<code>*</code>) and <code>gzip</code> enabled &mdash; click any endpoint &rarr; <strong>Try it out</strong> &rarr; <strong>Execute</strong> to query <code>broadmoorweather.database.windows.net / gamerecommendations</code>.
+      </span>
+      <span style="font-size:12px;opacity:.9">
+        &bull; Quick-select dropdowns for <strong>Categories (board / video)</strong>, <strong>Sample Game Slugs</strong>, and <strong>Search Queries</strong> appear automatically above parameter inputs when you click <strong>Try it out</strong>.<br>
+        &bull; Only <code>POST /api/sync-catalog</code> requires an Azure Function Key &mdash; click the green <strong>Authorize</strong> button to supply <code>x-functions-key</code>.
+      </span>
+    </div>
+    <div class="banner-summary">&#9679; How to test calls &amp; use smart pickers (click &#9660; to expand)</div>
+    <div class="banner-controls">
+      <button class="banner-btn" onclick="toggleBanner('guide-banner','nextplaySwaggerGuideCollapsed')" title="Expand">&#9650;</button>
+    </div>
+  </div>
+
+  <div id="swagger-ui"></div>
+
+  <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+  <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-standalone-preset.js"></script>
+  <script>
+    function toggleBanner(id, storageKey) {
+      var el  = document.getElementById(id);
+      var btn = el.querySelector('.banner-btn');
+      var collapsed = el.classList.toggle('banner-collapsed');
+      btn.innerHTML = collapsed ? '&#9650;' : '&#9660;';
+      btn.title     = collapsed ? 'Expand'  : 'Collapse';
+      try { sessionStorage.setItem(storageKey, collapsed ? '1' : '0'); } catch(e) {}
+    }
+
+    function _restoreBannerState(id, storageKey, defaultCollapsed) {
+      try {
+        var saved = sessionStorage.getItem(storageKey);
+        var el = document.getElementById(id);
+        var btn = el.querySelector('.banner-btn');
+        var shouldCollapse = saved === null ? defaultCollapsed : (saved === '1');
+        el.classList.toggle('banner-collapsed', shouldCollapse);
+        btn.innerHTML = shouldCollapse ? '&#9650;' : '&#9660;';
+        btn.title     = shouldCollapse ? 'Expand'  : 'Collapse';
+      } catch(e) {}
+    }
+    _restoreBannerState('sql-banner',   'nextplaySwaggerSqlCollapsed',   false);
+    _restoreBannerState('guide-banner', 'nextplaySwaggerGuideCollapsed', true);
+
+    window.onload = function () {
+      var FUNC_ORIGIN = 'https://nextplay-gamerec-func.azurewebsites.net';
+      var SWA_ORIGIN  = 'https://gamerecs.giambattista.io';
+      var isOnFuncHost = /azurewebsites\.net$/i.test(window.location.hostname) || /^\/api\//i.test(window.location.pathname);
+
+      var apiBase = isOnFuncHost ? (window.location.origin + '/api') : (FUNC_ORIGIN + '/api');
+      var specUrl = apiBase + '/openapi.json';
+      var helpUrl = isOnFuncHost ? '/api/help' : '/help';
+      var hubUrl  = isOnFuncHost ? (SWA_ORIGIN + '/board-games') : '/board-games';
+
+      document.getElementById('spec-link').href = specUrl;
+      document.getElementById('help-link').href = helpUrl;
+      document.getElementById('hub-link').href  = hubUrl;
+      document.getElementById('postman-col-link').href = apiBase + '/postman/collection';
+      document.getElementById('postman-env-link').href = apiBase + '/postman/environment';
+
+      var SAMPLE_SLUGS = [
+        ['vg-646570', 'Slay the Spire (Steam #646570) — vg-646570'],
+        ['vg-1086940', "Baldur's Gate 3 (Steam #1086940) — vg-1086940"],
+        ['vg-1145360', 'Hades (Steam #1145360) — vg-1145360'],
+        ['bgg-266192', 'Wingspan (BGG #266192) — bgg-266192'],
+        ['bgg-224517', 'Brass: Birmingham (BGG #224517) — bgg-224517'],
+        ['bgg-174430', 'Gloomhaven (BGG #174430) — bgg-174430']
+      ];
+
+      var SAMPLE_QUERIES = [
+        ['Zelda', 'Zelda (Console / IGDB + SQL)'],
+        ['Chrono Trigger', 'Chrono Trigger (JRPG)'],
+        ['Wingspan', 'Wingspan (Board Game)'],
+        ['Metroid', 'Metroid (Console / Metroidvania)'],
+        ['Deckbuilder', 'Deckbuilder (Tag / Mechanic Search)']
+      ];
+
+      function setReactInputValue(input, val) {
+        try {
+          var nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+          nativeSetter.call(input, String(val));
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+        } catch (e) {
+          input.value = String(val);
+        }
+      }
+
+      function injectPicker(input, labelText, placeholderText, pairs) {
+        var wrapper = document.createElement('div');
+        wrapper.className = 'entity-picker-wrap';
+        wrapper.style.cssText = 'margin-bottom:6px';
+
+        var lbl = document.createElement('span');
+        lbl.className = 'entity-picker-label';
+        lbl.textContent = labelText;
+
+        var sel = document.createElement('select');
+        sel.className = 'entity-picker';
+
+        var def = document.createElement('option');
+        def.value = '';
+        def.textContent = placeholderText;
+        sel.appendChild(def);
+
+        pairs.forEach(function (p) {
+          var opt = document.createElement('option');
+          opt.value = p[0];
+          opt.textContent = p[1];
+          sel.appendChild(opt);
+        });
+
+        sel.addEventListener('change', function () {
+          if (!this.value) return;
+          setReactInputValue(input, this.value);
+        });
+
+        wrapper.appendChild(lbl);
+        wrapper.appendChild(sel);
+        input.parentNode.insertBefore(wrapper, input);
+      }
+
+      function enhanceParameterInputs() {
+        document.querySelectorAll('.parameters tr').forEach(function (row) {
+          if (row.querySelector('.entity-picker-wrap')) return;
+          var nameEl = row.querySelector('.parameter__name');
+          var input  = row.querySelector('input[type="text"]');
+          if (!nameEl || !input) return;
+
+          var paramName = nameEl.textContent.replace(/\*/g, '').trim();
+          if (input.value === 'string') { setReactInputValue(input, ''); }
+
+          if (paramName === 'slug') {
+            injectPicker(input, 'Quick-select Game Slug', '— choose a sample board or video game slug —', SAMPLE_SLUGS);
+            if (!input.value) setReactInputValue(input, 'vg-646570');
+          } else if (paramName === 'q') {
+            injectPicker(input, 'Quick-select Search Query', '— choose a sample search query —', SAMPLE_QUERIES);
+            if (!input.value) setReactInputValue(input, 'Zelda');
+          }
+        });
+      }
+
+      var observer = new MutationObserver(function () {
+        enhanceParameterInputs();
+      });
+      observer.observe(document.getElementById('swagger-ui'), { childList: true, subtree: true });
+
+      var t0 = performance.now();
+      fetch(apiBase + '/health')
+        .then(function (r) { return r.json(); })
+        .then(function (h) {
+          var ms = Math.round(performance.now() - t0);
+          var b = document.getElementById('sql-banner');
+          var body = document.getElementById('sql-banner-body');
+          var sum = document.getElementById('sql-banner-summary');
+          b.classList.add('ready');
+          var tblCnt = h.table_counts ? h.table_counts.length : 11;
+          body.innerHTML =
+            '<span><strong>Live Azure SQL Connected</strong> (<code>' + (h.server || '') + '</code> / <code>' + (h.database || 'gamerecommendations') + '</code> via <code>' + (h.driver || 'pyodbc') + '</code> in ' + ms + ' ms) &mdash; ' +
+            '<strong>' + Number(h.total_rows || 0).toLocaleString() + '</strong> total rows across <strong>' + tblCnt + '</strong> tables &bull; ' +
+            '<strong>' + Number(h.games_count || 0).toLocaleString() + '</strong> items (' +
+            Number(h.board_games_count || 0).toLocaleString() + ' board &bull; ' +
+            Number(h.video_games_count || 0).toLocaleString() + ' video &bull; ' +
+            Number(h.podcasts_count || 0).toLocaleString() + ' podcasts).</span>';
+          sum.innerHTML = '&#9679; Live Azure SQL Connected (' + Number(h.total_rows || 0).toLocaleString() + ' rows &bull; ' + Number(h.games_count || 0).toLocaleString() + ' games &bull; click &#9660; to expand)';
+        })
+        .catch(function (err) {
+          document.getElementById('sql-banner-body').innerHTML =
+            '<span><strong>Health probe warning:</strong> Could not reach <code>' + apiBase + '/health</code> (' + err.message + '). You can still test endpoints below.</span>';
+        });
+
+      var ui = SwaggerUIBundle({
+        url: specUrl,
+        dom_id: '#swagger-ui',
+        presets: [
+          SwaggerUIBundle.presets.apis,
+          SwaggerUIStandalonePreset
+        ],
+        plugins: [SwaggerUIBundle.plugins.DownloadUrl],
+        layout: 'StandaloneLayout',
+        deepLinking: true,
+        persistAuthorization: true,
+        displayRequestDuration: true,
+        tryItOutEnabled: false,
+        validatorUrl: null,
+        onComplete: function () {
+          var infoEl  = document.querySelector('.swagger-ui .info');
+          var descEl  = infoEl && infoEl.querySelector('.description');
+          var titleEl = infoEl && infoEl.querySelector('hgroup');
+          if (!infoEl || !descEl || !titleEl) return;
+
+          var btn = document.createElement('button');
+          btn.className = 'info-toggle-btn';
+          titleEl.appendChild(btn);
+
+          function applyState(expanded) {
+            descEl.style.display = expanded ? '' : 'none';
+            btn.innerHTML = expanded ? '&#9650; hide overview' : '&#9660; show overview';
+          }
+          var expanded = true;
+          try {
+            if (sessionStorage.getItem('nextplaySwaggerInfoCollapsed') === '1') expanded = false;
+          } catch(e) {}
+          applyState(expanded);
+
+          btn.onclick = function () {
+            expanded = !expanded;
+            applyState(expanded);
+            try { sessionStorage.setItem('nextplaySwaggerInfoCollapsed', expanded ? '0' : '1'); } catch(e) {}
+          };
+        }
+      });
+
+      window.ui = ui;
+    };
+  </script>
+</body>
+</html>

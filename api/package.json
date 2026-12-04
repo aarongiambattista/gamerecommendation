@@ -1,0 +1,9 @@
+{
+  "name": "nextplay-swa-api",
+  "version": "1.0.0",
+  "description": "Serverless Steam profile and search proxy for NextPlay on Azure Static Web Apps",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  }
+}
